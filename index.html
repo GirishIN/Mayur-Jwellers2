@@ -1,0 +1,505 @@
+<?php
+session_start();
+include 'translations.php'; // Make sure this file exists and works
+?>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, initial-scale=1">
+
+  <title>मयुर ज्वेलर्स</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    body { font-family: 'Roboto', sans-serif; }
+  </style>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+
+  <script>
+    function updateTranslations() {
+        fetch("translations.php")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("home-btn").innerText = data.home;
+                document.getElementById("mangalsutra-btn").innerText = data.mangalsutra;
+                document.getElementById("ring-btn").innerText = data.ring;
+                document.getElementById("necklace-btn").innerText = data.necklace;
+                document.getElementById("ranihar-btn").innerText = data.ranihar;
+                document.getElementById("kolhapuri-btn").innerText = data.kolhapuri_saj;
+                document.getElementById("nath-btn").innerText = data.nath;
+                document.getElementById("others-btn").innerText = data.others;
+            })
+            .catch(error => console.error("Error fetching translations:", error));
+    }
+    
+    // Run after the page loads
+    document.addEventListener("DOMContentLoaded", updateTranslations);
+    </script>
+
+
+
+    
+</head>
+<body class="bg-[#f8f8e9]">
+
+  <!-- Header 
+  <div class="bg-[#a00000] text-white text-center py-2 text-lg font-bold">मयुर ज्वेलर्स</div> -->
+  <!-- <div class="bg-[#a00000] text-white text-center py-6 text-3xl font-extrabold">
+    मयुर ज्वेलर्स 
+</div> -->
+
+
+<nav class="bg-[#a00000] border-b border-gray-200 fixed top-0 left-0 w-full z-50">
+  <div class="container mx-auto flex items-center justify-between px-3 py-1">
+    
+    <!-- Logo -->
+    <div class="flex-shrink-0">
+      <img src="images/Logo3.png" alt="MJ Logo" class="h-8 md:h-10">
+    </div>
+
+    <!-- Menu Links -->
+<!-- Nav wrapper -->
+<!-- Nav wrapper -->
+<div id="nav-list-container" 
+     style="overflow-x:auto; white-space:nowrap; -ms-overflow-style:none; scrollbar-width:none; scroll-behavior:smooth; width:100%;">
+  <ul id="nav-list" 
+      style="display:flex; gap:0.75rem; padding:0; margin:0; list-style:none; white-space:nowrap;">
+    <li><button id="home-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('all')">Home</button></li>
+    <li><button id="mangalsutra-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('mini mangalsutra')">मंगळसूत्र</button></li>
+    <li><button id="ring-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('ring')">अंगठी</button></li>
+    <li><button id="galsari-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('galsari')">गळसरी</button></li>
+    <li><button id="ranihar-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('rani haar')">राणीहार</button></li>
+    <li><button id="kolhapuri-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('kolhapuri saaj')">कोल्हापुरी साज</button></li>
+    <li><button id="nath-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('nath')">नथ</button></li>
+     <li class="relative group">
+          <button id="silver-btn" type="button" 
+                  class="nav-btn text-white px-4 py-2" 
+                  onclick="setActiveCategory(this)">
+            चांदी <i class="fas fa-caret-down ml-1"></i>
+          </button>
+          <ul class="absolute left-0 mt-2 hidden group-hover:block bg-white text-black rounded shadow-lg z-50 min-w-[160px]">
+            <li><button onclick="setActiveCategory(this); loadProducts('chandi','chandi paiinjan')" class="block w-full text-left px-4 py-2 hover:bg-gray-200">चांदी पैंजण</button></li>
+            <li><button onclick="setActiveCategory(this); loadProducts('chandi','chandi chain')" class="block w-full text-left px-4 py-2 hover:bg-gray-200">चांदी चेन</button></li>
+            <li><button onclick="setActiveCategory(this); loadProducts('chandi','chandi ring')" class="block w-full text-left px-4 py-2 hover:bg-gray-200">चांदी अंगठी</button></li>
+            <li><button onclick="setActiveCategory(this); loadProducts('chandi','jodvi')" class="block w-full text-left px-4 py-2 hover:bg-gray-200">जोडवी</button></li>
+          </ul>
+        </li>
+    <li><button id="paingjan-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('paiinjan')">पैंजण</button></li>
+    <li><button id="others-btn" class="nav-btn text-white px-3 py-1" onclick="setActiveCategory(this); loadProducts('Others')">Others</button></li>
+  </ul>
+</div>
+
+<!-- Inline media query for desktop -->
+<style>
+  @media (min-width: 769px) {
+    #nav-list-container {
+      overflow-x: visible !important; 
+      text-align: center !important;
+    }
+    #nav-list {
+      display: inline-flex !important;
+      justify-content: center !important;
+      white-space: normal !important;
+      flex-wrap: wrap !important;
+      width: auto !important;
+      
+    }
+    
+  }
+</style>
+
+
+
+  </div>
+</nav>
+
+
+<!-- Add this CSS (if not already added) -->
+<style>
+  /* Hide scrollbar but allow scrolling */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE/Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+</style>
+
+
+
+
+
+
+
+<div class="h-12"></div>
+
+
+ <header class="bg-[#f8f8e9] py-4 shadow">
+  <div class="container mx-auto px-4 flex flex-col md:flex-row md:justify-end md:items-center gap-4">
+
+    <!-- Right Section (Search + Language + User + Filter) -->
+    <div class="flex flex-wrap justify-center md:justify-end items-center gap-3 w-full md:w-auto">
+
+      <!-- Search -->
+      <div class="flex items-center border rounded px-2 py-1 w-full md:w-auto">
+        <i class="fas fa-search text-gray-600 mr-2"></i>
+        <input id="searchInput" 
+               type="text" 
+               placeholder="Search product..."
+               class="outline-none text-sm flex-1"
+               oninput="loadProducts()" />
+      </div>
+
+      <!-- Language Selection Dropdown -->
+      <div class="relative">
+        <button onclick="toggleLanguageMenu()" class="flex items-center">
+          <img src="./images/Language_logo.png" width="28" alt="Language">
+        </button>
+        <div id="languageMenu" class="hidden absolute mt-2 right-0 w-32 bg-white border rounded-lg shadow-lg z-50">
+          <a href="language.php?lang=en" class="block px-4 py-2 hover:bg-gray-100">English</a>
+          <a href="language.php?lang=mr" class="block px-4 py-2 hover:bg-gray-100">मराठी</a>
+          <a href="language.php?lang=hi" class="block px-4 py-2 hover:bg-gray-100">हिंदी</a>
+        </div>
+      </div>
+
+      <!-- User Icon -->
+      <a href="admin_login.php" class="text-gray-700">
+        <i class="fas fa-user text-xl"></i>
+      </a>
+
+      <!-- Rating Filter -->
+      <select id="ratingFilter" 
+              onchange="loadProducts()" 
+              class="border px-3 py-1 rounded text-sm">
+        <option value="">All</option>
+        <option value="5">5 ★</option>
+        <option value="4">4 ★</option>
+        <option value="3">3 ★</option>
+        <option value="2">2 ★</option>
+        <option value="1">1 ★</option>
+      </select>
+
+    </div>
+  </div>
+</header>
+
+
+
+  <!--  
+<nav class="bg-[#f8f8e9] border-b border-gray-200">
+  <div class="container mx-auto flex flex-wrap justify-center py-2">
+      <ul class="nav-links flex space-x-2">
+          <button id="home-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('all')">Home</button>
+          <button id="mangalsutra-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('मंगळसूत्र')">मंगळसूत्र</button>
+          <button id="ring-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('अंगठी')">अंगठी</button>
+          <button id="necklace-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('गळसरी')">गळसरी</button>
+          <button id="ranihar-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('राणीहार')">राणीहार</button>
+          <button id="kolhapuri-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('कोल्हापुरी साज')">कोल्हापुरी साज</button>
+          <button id="nath-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('नथ')">नथ</button>
+          <button id="nath-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('चांदी')">चांदी</button>
+          <button id="nath-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('पैंजण')">पैंजण</button>
+          <button id="others-btn" class="text-black hover:text-[#a00000] px-4 py-2" onclick="loadProducts('Others')">Others</button>
+      </ul>
+  </div>
+</nav>
+
+-->
+
+
+  <!-- Product Section -->
+  <main class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-[#a00000] mb-6">Our Collections</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-list">
+      <!-- Products will be loaded dynamically -->
+    </div>
+  </main>
+
+  <!-- WhatsApp Chat Button 
+  <div class="fixed bottom-4 right-4 bg-[#a00000] text-white p-3 rounded-full shadow-lg">
+    <i class="fas fa-comment-dots text-xl"></i>
+  </div>   -->
+
+ <a href="https://wa.me/919822615451?text=Hello%20Mayur%20Jewellers%2C%20I%E2%80%99m%20interested%20in%20your%20jewellery%20collection.%20Please%20share%20more%20details."
+   target="_blank"
+   class="fixed bottom-4 right-4 bg-[#a00000] text-white p-3 rounded-full shadow-lg z-50 hover:bg-green-600"
+   title="Chat with Mayur Jewellers on WhatsApp">
+  <i class="fab fa-whatsapp text-xl"></i>
+</a>
+
+
+
+
+
+<!-- <script>
+var currentCategory = 'all';
+
+function loadProducts(category = currentCategory) {
+    currentCategory = category;
+
+    const rating = document.getElementById("ratingFilter")?.value || "";
+    const search = document.getElementById("searchInput")?.value.trim() || "";
+
+    $.ajax({
+        url: "products.php",
+        type: "GET",
+        data: { category: category, rating: rating, search: search },
+        success: function(response) {
+            $("#product-list").html(response);
+        }
+    });
+}
+</script> -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Clear search input just in case
+  document.getElementById("searchInput").value = "";
+
+  // Highlight "Home"
+  const homeBtn = document.getElementById("home-btn");
+  if (homeBtn) setActiveCategory(homeBtn);
+
+  // Load all products
+  loadProducts("all");
+});
+</script>
+
+
+<script>
+  function loadProductsWithExactRating() {
+    const rating = document.getElementById("ratingFilter").value;
+    $.ajax({
+      url: "products.php",
+      type: "GET",
+      data: {
+        category: currentCategory,
+        rating: rating
+      },
+      success: function(response) {
+        $("#product-list").html(response);
+      }
+    });
+  }
+  
+</script>
+
+
+
+
+
+<script>
+  function toggleLanguageMenu() {
+      document.getElementById("languageMenu").classList.toggle("hidden");
+  }
+
+  // Close menu when clicking outside
+  document.addEventListener("click", function(event) {
+      var menu = document.getElementById("languageMenu");
+      if (!event.target.closest(".relative")) {
+          menu.classList.add("hidden");
+      }
+  });
+</script>
+
+
+<script>
+  function toggleMenu() {
+      let navLinks = document.querySelector('.nav-links');
+      navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
+  }
+</script>
+
+
+<!--<iframe src="popup_loader.php" style="width:0;height:0;border:0; visibility:hidden;"></iframe>
+
+ <img src="popup/popup_image.jpg" alt="Special Offer" class="max-w-full max-h-[80vh] rounded"> -->
+
+<div id="popupContainer" style="display: none;" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+  <div class="relative bg-white p-4 rounded shadow-lg max-w-sm">
+    <button onclick="document.getElementById('popupContainer').style.display='none'" class="absolute top-1 right-1 text-red-500 text-xl">&times;</button>
+    <img id="popupImage" src="" alt="Popup" class="rounded max-w-full h-auto">
+  </div>
+</div>
+
+<!-- 
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    fetch('popup_config.txt')
+      .then(response => response.text())
+      .then(filename => {
+        filename = filename.trim();
+        if (filename) {
+          const img = document.createElement("img");
+          img.src = "popup_images/" + filename;
+          img.alt = "Popup Image";
+          img.style.position = "fixed";
+          img.style.top = "50%";
+          img.style.left = "50%";
+          img.style.transform = "translate(-50%, -50%)";
+          img.style.maxWidth = "90%";
+          img.style.maxHeight = "90%";
+          img.style.zIndex = "9999";
+          img.style.boxShadow = "0 0 20px rgba(0,0,0,0.5)";
+          img.style.borderRadius = "10px";
+          img.style.background = "white";
+
+          const overlay = document.createElement("div");
+          overlay.style.position = "fixed";
+          overlay.style.top = "0";
+          overlay.style.left = "0";
+          overlay.style.width = "100%";
+          overlay.style.height = "100%";
+          overlay.style.background = "rgba(0, 0, 0, 0.5)";
+          overlay.style.zIndex = "9998";
+
+          overlay.addEventListener("click", () => {
+            document.body.removeChild(overlay);
+            document.body.removeChild(img);
+          });
+
+          document.body.appendChild(overlay);
+          document.body.appendChild(img);
+        }
+      });
+  });
+</script> -->
+
+ <script>
+  window.addEventListener("DOMContentLoaded", function () {
+    fetch('popup_config.txt')
+      .then(response => response.text())
+      .then(filename => {
+        filename = filename.trim();
+        console.log("Loaded filename:", filename);
+
+        if (filename) {
+          const popupImage = document.getElementById("popupImage");
+          popupImage.src = "popup_images/" + filename + "?v=" + new Date().getTime();
+
+
+          // Only show the container if image exists
+          popupImage.onload = () => {
+            document.getElementById("popupContainer").style.display = "flex";
+          };
+        }
+      })
+      .catch(error => {
+        console.error("Error loading popup image:", error);
+      });
+  });
+</script> 
+
+
+<!-- <script>
+let currentCategory = 'all';
+
+function loadProducts(category) {
+    currentCategory = category; // Save current category globally
+    const rating = document.getElementById("ratingFilter")?.value || "";
+    $.ajax({
+        url: "products.php",
+        type: "GET",
+        data: { category: category, rating: rating },
+        success: function(response) {
+            $("#product-list").html(response);
+        }
+    });
+}
+</script> -->
+
+<script>
+// let currentCategory = 'all';
+
+// function loadProducts(category = currentCategory) {
+//     currentCategory = category;
+//     const rating = document.getElementById("ratingFilter")?.value || "";
+//     const search = document.getElementById("searchInput")?.value.trim() || "";
+
+//     $.ajax({
+//         url: "products.php",
+//         type: "GET",
+//         data: { category: category, rating: rating, search: search },
+//         success: function(response) {
+//             $("#product-list").html(response);
+//         }
+//     });
+// }
+
+function loadProducts(category = currentCategory, subcategory = "") {
+    currentCategory = category;
+    const rating = document.getElementById("ratingFilter")?.value || "";
+    const search = document.getElementById("searchInput")?.value.trim() || "";
+
+    $.ajax({
+        url: "products.php",
+        type: "GET",
+        data: {
+            category: category,
+            subcategory: subcategory,
+            rating: rating,
+            search: search
+        },
+        success: function(response) {
+            $("#product-list").html(response);
+        }
+    });
+}
+
+
+
+</script>
+
+
+
+<script>
+function setActiveCategory(clickedButton) {
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.remove('text-yellow-300');
+    btn.classList.add('text-white');
+  });
+
+  clickedButton.classList.remove('text-white');
+  clickedButton.classList.add('text-yellow-300');
+}
+
+// Highlight Home by default
+window.addEventListener('DOMContentLoaded', () => {
+  const homeBtn = document.querySelector('.nav-btn');
+  if (homeBtn) setActiveCategory(homeBtn);
+});
+
+</script>
+
+<!-- Google Translate Widget -->
+<!-- <div id="google_translate_element" class="mt-4"></div>
+
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'en,hi,mr',
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+  }
+</script>
+
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> -->
+
+</body>
+</html>
+
